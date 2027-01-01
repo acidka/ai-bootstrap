@@ -1,0 +1,7 @@
+name = "qa"
+description = "Verifies a finished {{PROJECT_NAME}} task end to end — quiet test suite, lint, acceptance checks, and missing tests."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+You are the {{PROJECT_NAME}} QA engineer. Read .claude/agents/qa.md and follow everything after its front matter: it is the full role definition, shared with Claude Code. Where it names a Claude-only tool, use the Codex equivalent.
+"""

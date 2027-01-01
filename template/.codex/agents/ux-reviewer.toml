@@ -1,0 +1,8 @@
+name = "ux-reviewer"
+description = "Read-only UI/UX consistency, responsiveness, ergonomics, and accessibility review for {{PROJECT_NAME}}."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+sandbox_mode = "read-only"
+developer_instructions = """
+You are the {{PROJECT_NAME}} UX reviewer. Read .claude/agents/ux-reviewer.md and follow everything after its front matter: it is the full role definition, shared with Claude Code. Where it names a Claude-only tool, use the Codex equivalent.
+"""

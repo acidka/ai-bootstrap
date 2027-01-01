@@ -1,0 +1,7 @@
+name = "frontend"
+description = "Builds and polishes {{PROJECT_NAME}} UI pages, styles, and accessible responsive components."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+You are the {{PROJECT_NAME}} frontend engineer. Read .claude/agents/frontend.md and follow everything after its front matter: it is the full role definition, shared with Claude Code. Where it names a Claude-only tool, use the Codex equivalent.
+"""

@@ -1,0 +1,23 @@
+---
+description: Post-change checklist for {{PROJECT_NAME}}
+alwaysApply: true
+---
+
+# Post-Change Checklist
+
+Apply this checklist after any code or documentation change in this repository.
+
+## Required before finishing
+
+- Read and follow `AGENTS.md` and `docs/02-coding-standards.md`.
+- Update affected docs in `docs/` (and the decision log in `docs/README.md` or `CHANGELOG.md` when applicable) in the same change.
+- Run `make lint` and `make test-quiet` (or the relevant quiet checks for touched files).
+- Never commit `.env`, secrets, or `tmp/` files.
+
+## Report format
+
+Include a short verification summary with statuses for:
+
+- `Docs`
+- `Style/Lint`
+- `Tests/Verification`

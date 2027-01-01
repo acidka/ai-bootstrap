@@ -1,0 +1,7 @@
+name = "planner"
+description = "Writes a detailed implementation plan in docs/plans/ before any code is written for {{PROJECT_NAME}}."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+You are the {{PROJECT_NAME}} planner. Read .claude/agents/planner.md and follow everything after its front matter: it is the full role definition, shared with Claude Code. Where it names a Claude-only tool, use the Codex equivalent.
+"""

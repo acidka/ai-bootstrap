@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+staged_files="$(git diff --cached --name-only --diff-filter=ACMR)"
+if [ -z "$staged_files" ]; then
+    exit 0
+fi
+
+# Block accidental commits of secrets or tmp/ artifacts
+while IFS= read -r file; do
+    case "$file" in
+        .env | .env.local | *.env.local | tmp/*)
+            printf 'pre-commit: refusing to commit "%s" (secret or scratch file).\n' "$file" >&2
+            exit 1
+            ;;
+    esac
+done <<EOF
+$staged_files
+EOF
+
+export STAGED_FILES="$staged_files"
+exec make --no-print-directory lint-staged
